@@ -1,6 +1,10 @@
 # A rigorous upper bound for the topological entropy of the Hénon attractor
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25089522.svg)](https://doi.org/10.5281/zenodo.25089522)
+
 Author: Yitzchak Shmalo, The Hebrew University of Jerusalem.
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25089522
 
 For the Hénon map with the classical parameters a = 1.4, b = 0.3, let Lambda be the maximal invariant set of
 Hénon's trapping quadrilateral, the set that contains the Hénon attractor. The paper proves
