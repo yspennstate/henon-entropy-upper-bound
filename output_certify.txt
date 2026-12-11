@@ -1,0 +1,11 @@
+resolution=9 sub_power=0 target=2640 seed=none
+scale=    8 boxes=    205 edges=     603
+scale=   16 boxes=    498 edges=    1469
+scale=   32 boxes=   1224 edges=    3662
+scale=   64 boxes=   2921 edges=    8888
+scale=  128 boxes=   6537 edges=   19979
+scale=  256 boxes=  14826 edges=   45290
+scale=  512 boxes=  34970 edges=  106056
+two-step edges=323387
+weight range=-677..4508
+verified edge inequalities: passes=12 potential_max=2461

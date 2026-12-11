@@ -1,0 +1,4 @@
+largest value of a side function on F(boundary of S): -102552517/57057812500 = -0.0017973440008763042
+fixed points x = [0.8838962679253066, -1.5838962679253066]
+q+ in the interior of S: True ; q- outside S: True
+RESULT PASS

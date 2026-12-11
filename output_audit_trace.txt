@@ -1,0 +1,16 @@
+boundary_checks=passed
+scale=8 retained=205 one_step_edges=603
+scale=16 retained=498 one_step_edges=1469
+scale=32 retained=1224 one_step_edges=3662
+scale=64 retained=2921 one_step_edges=8888
+scale=128 retained=6537 one_step_edges=19979
+scale=256 retained=14826 one_step_edges=45290
+scale=512 retained=34970 one_step_edges=106056
+certificate=trace vertices=34970 edges=323387
+fixed_point_box=(452, 452) self_loop=verified
+weight_min=-677 weight_max=4508
+fixed_pass=12 max_potential=2461 max_edge=2640
+unadjusted_weight_excess=1868
+real 1.92
+user 1.90
+sys 0.01

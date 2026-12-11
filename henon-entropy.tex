@@ -1,0 +1,375 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title{A rigorous upper bound for the topological entropy of the H\'enon attractor}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the H\'enon map with the classical parameters $a=1.4$ and $b=0.3$, let $\Lambda$ be the maximal invariant set of
+H\'enon's trapping quadrilateral, the set that contains the H\'enon attractor. We prove that the topological entropy of
+the map on $\Lambda$ is less than $0.66$, below the general bound $\log2\approx0.693$. A recent list of open problems on H\'enon maps asks
+for rigorous non-trivial upper bounds for the entropy on the whole plane; the bound here is for the attractor. The proof
+bounds the growth of the derivative in a varying metric and checks the resulting inequalities on a
+finite graph of boxes in integer arithmetic; two certificates with different norm bounds are given. The method cannot go
+below $0.6542$, the largest Lyapunov exponent of the fixed point in $\Lambda$, while the entropy is known to exceed
+$0.4646$.
+\end{abstract}
+
+\section{Introduction}
+
+H\'enon \cite{He} introduced the map $(x,y)\mapsto(1+y-ax^2,\,bx)$ and observed, for $a=1.4$ and $b=0.3$, an
+attractor inside a quadrilateral that the map sends into itself. Its topological entropy has been estimated many times:
+numerical estimates agree on $0.46493$ to five digits \cite{Ga}, and Newhouse, Berz, Grote and Makino \cite{NBGM}
+proved the lower bound $0.46469$. Upper bounds are harder. A polynomial map of degree $d$ of $\R^n$ that is injective near a
+compact invariant set has entropy at most $(n-1)\log d$ there \cite[Theorem~4]{Ne}, which gives $\log2$ for the
+H\'enon map \cite[(7.6)]{AR}. Bedford, Lyubich and Smillie showed that the entropy on the whole plane is strictly
+less than $\log2$ exactly when the complex Julia set of the map is not contained in $\R^2$ \cite{BLS}; this gives no
+number. Froyland, Junge and Ochs \cite{FJO} computed rigorously the entropy $0.4687$ with respect to a partition built
+from primary homoclinic tangencies \cite{Ga}, but entropy with respect to a partition bounds the topological entropy
+from above only when the partition is generating, which is not known here \cite[Section~2.1]{AR}. In the list of open problems on H\'enon maps \cite{XdH} the state of affairs is summarized as
+``there is no algorithm which provides rigorous (non-trivial) upper bounds'', and Question~29 there asks for one.
+Anikushin and Romanov constructed an adapted metric for the classical map and computed, in double-precision floating
+point, the value $0.65427$ as an upper bound for the largest uniform Lyapunov exponent on the attractor, which bounds
+the entropy \cite[Section~7 and Remark~6.4]{AR}. Before that, Leonov's metric gave $1.1816$ \cite{Le}, and the
+optimized metrics of Kawan, Hafstein and Giesl and of Louzeiro and coauthors gave $0.9907$ \cite{KHG} and $0.9045$
+\cite{LKHGY}.
+
+We prove a bound below $\log2$ with every inequality checked in exact arithmetic. Write the map in the conjugate form
+\[
+  F(x,y)=(a+by-x^2,\;x),\qquad a=\tfrac75,\quad b=\tfrac3{10},
+\]
+obtained from H\'enon's by the change of variables $(x,y)\mapsto(ax,\,ay/b)$. In these coordinates H\'enon's
+quadrilateral is the convex quadrilateral $S$ with vertices
+\[
+  \Bigl(-\tfrac{931}{500},\tfrac{49}{25}\Bigr),\quad \Bigl(\tfrac{231}{125},\tfrac{931}{1500}\Bigr),\quad
+  \Bigl(\tfrac{1743}{1000},-\tfrac{49}{75}\Bigr),\quad \Bigl(-\tfrac{371}{250},-\tfrac73\Bigr)
+\]
+(compare \cite[(7.4)]{AR}), and we let
+\[
+  \Lambda=\{z\in S:\ F^j(z)\in S\ \text{for all }j\in\Z\}.
+\]
+By Lemma~\ref{lem:trap} below, $F(S)\subseteq S$, so $\Lambda=\bigcap_{n\ge0}F^n(S)$ is the attractor of $S$ in the
+sense of \cite[Section~7]{AR}.
+
+\begin{theorem}\label{thm:main}
+The topological entropy of $F$ on $\Lambda$ satisfies $h_{\mathrm{top}}(F|_\Lambda)<0.66$.
+\end{theorem}
+
+The proof in Sections~\ref{sec:growth}--\ref{sec:matrix} gives $h_{\mathrm{top}}(F|_\Lambda)\le
+660\log(1001/1000)<0.6597$. It follows the approach of \cite{AR}: by Ruelle's inequality the entropy is at most the
+largest Lyapunov exponent, which is bounded by the growth of the derivative in the metric $P(z)=I+S(z)^2$ built from
+the affine matrix field $S$ of \cite[Table~1]{AR}. The new part is the certificate. The plane is covered by dyadic
+boxes, the transitions of $F^2$ between boxes form a finite graph that contains every orbit of $\Lambda$, and an
+integer weight on each box bounds the squared metric norm of $DF^2$ there. The graph inequalities that bound the growth
+along every path are then checked in integer arithmetic. Two certificates are given, with different norm bounds and
+different graphs. Theorem~\ref{thm:main} concerns $\Lambda$; whether the entropy of $F$ on the whole plane, which is
+Question~29 of \cite{XdH}, is the same number is discussed in Section~\ref{sec:open}.
+
+\section{Bounded orbits and the trapping region}\label{sec:trap}
+
+\begin{lemma}\label{lem:box}
+Every point of $\R^2$ whose orbit under $F$ is bounded in both time directions lies in $[-2,2]^2$.
+\end{lemma}
+
+\begin{proof}
+Let $g(r)=r^2-1.3r-1.4$, which is positive and increasing for $r>2$, since $g(2)=0$. If $|x|>2$ and $|y|\le|x|$, then
+$F(x,y)=(x',x)$ with $|x'|\ge x^2-a-b|y|\ge|x|+g(|x|)>|x|$, so the new point again has first coordinate larger in
+absolute value than its second. By induction the first coordinates along the forward orbit increase by at least
+$g(|x|)>0$ at every step, and the forward orbit is unbounded. Similarly, $F^{-1}(x,y)=(y,(x-a+y^2)/b)$, and if $|y|>2$
+and $|x|\le|y|$ then the new second coordinate has absolute value at least $(y^2-|y|-a)/b\ge|y|+g(|y|)/b$, so the
+backward orbit is unbounded. Every point outside $[-2,2]^2$ falls under one of the two cases.
+\end{proof}
+
+\begin{lemma}\label{lem:trap}
+$F(S)\subseteq S$. The fixed point $q_+=(x_+,x_+)$, with $x_+=(\sqrt{609}-7)/20\approx0.8839$, lies in the interior of
+$S$, and the other fixed point $q_-=(x_-,x_-)$, with $x_-=(-\sqrt{609}-7)/20\approx-1.5839$, lies outside $S$.
+\end{lemma}
+
+\begin{proof}
+Write $S$ as the intersection of the four half-planes $\ell_r(z)\le0$ bounded by its sides. The image under $F$ of a
+side $p\to q$ is the arc $t\mapsto F(p+t(q-p))$, $0\le t\le1$, and $\ell_r$ is a quadratic polynomial in $t$ along it.
+The maximum of each of these sixteen quadratics on $[0,1]$, computed in rational arithmetic, is negative; the largest
+is $-102552517/57057812500$. Hence $F(\partial S)\subseteq S$. Since $F$ is a homeomorphism of the plane, $F(S)$ is the
+closed region bounded by the Jordan curve $F(\partial S)$, and this region lies in the convex set $S$. The fixed points
+are $(x,x)$ with $10x^2+7x-14=0$, and the statements about them are checked with rational brackets of the roots. The
+script \texttt{trap\_check.py} does both computations.
+\end{proof}
+
+By Lemma~\ref{lem:box}, $\Lambda$ is also the set of points whose full orbit stays in $Q=S\cap[-2,2]^2$; the
+certificates below work in $Q$. Since $F(S)\subseteq S$, a point of $\bigcap_{n\ge0}F^n(S)$ has its whole orbit in $S$,
+so $\Lambda=\bigcap_{n\ge0}F^n(S)$, a compact set with $F(\Lambda)=\Lambda$ that contains $q_+$.
+
+\section{From derivative growth to entropy}\label{sec:growth}
+
+\begin{lemma}\label{lem:ruelle}
+Let $\gamma\ge0$. If $\limsup_{m\to\infty}(2m)^{-1}\log\|DF^{2m}(z)\|\le\gamma$ for every $z\in\Lambda$, then
+$h_{\mathrm{top}}(F|_\Lambda)\le\gamma$.
+\end{lemma}
+
+\begin{proof}
+By the variational principle \cite[Theorem~8.6]{Wa} it suffices to show $h_\mu(F)\le\gamma$ for every ergodic
+$F$-invariant Borel probability measure $\mu$ on $\Lambda$. Ruelle's inequality \cite{Ru} gives $h_\mu(F)\le\lambda^+$,
+the sum of the positive Lyapunov exponents of $\mu$. It is stated for $C^1$ maps of compact manifolds; to apply it,
+regard $\R^2$ as the two-sphere minus a point and multiply $F$ by a smooth compactly supported function equal to $1$ on a
+neighbourhood of $S$. The resulting $C^1$ map of the sphere agrees with $F$ and $DF$ near $\Lambda$, so $\mu$ has the same
+entropy and exponents for both maps. Since $\det DF=-b$, the two exponents add up to $\log b<0$, so at most one is
+positive and $\lambda^+\le\max(0,\lambda_1)$, where $\lambda_1=\lim_n n^{-1}\log\|DF^n(z)\|$ for $\mu$-almost every
+$z$. Along the even times this limit is at most $\gamma$.
+\end{proof}
+
+\section{The adapted metric and the first certificate}\label{sec:trace}
+
+Write $z=(x,y)$, $u=a+by-x^2$ and $v=a+bx-u^2$, so that $F^2(z)=(v,u)$ and
+\[
+  M(z)=DF^2(z)=\begin{pmatrix}b+4xu&-2bu\\-2x&b\end{pmatrix}.
+\]
+Let $S(z)$ be the symmetric matrix whose entries are affine in $(x,y)$, with the coefficients in the basis $(1,x,y)$
+given, after division by $10^8$, by
+\[
+\begin{array}{c|rrr}
+ &1&x&y\\ \hline
+ S_{11}&45416294&58251124&2051351\\
+ S_{12}=S_{21}&-471319&-797723&29228175\\
+ S_{22}&6763341&1598408&-3030162
+\end{array}
+\]
+(rational roundings of the coefficients in \cite[Table~1]{AR}), and put $P(z)=I+S(z)^2$ and
+$H(z)=M(z)^{\mathsf T}P(F^2(z))M(z)$. Then $P(z)\succeq I$, and the squared operator norm $L(z)$ of $M(z)$ from the norm
+$|\xi|_z=(\xi^{\mathsf T}P(z)\xi)^{1/2}$ to the norm $|\cdot|_{F^2(z)}$ is the largest eigenvalue of the positive
+semidefinite matrix $P(z)^{-1/2}H(z)P(z)^{-1/2}$. Hence
+\begin{equation}\label{eq:trace}
+  L(z)\le\tr\bigl(P(z)^{-1}H(z)\bigr).
+\end{equation}
+On the compact set $\Lambda$ the norms $|\cdot|_z$ and the Euclidean norm are uniformly equivalent, so by the chain rule
+\begin{equation}\label{eq:chain}
+  \limsup_{m\to\infty}\frac{\log\|DF^{2m}(z)\|}{2m}\le
+  \limsup_{m\to\infty}\frac1{4m}\sum_{i=0}^{m-1}\log L\bigl(F^{2i}(z)\bigr).
+\end{equation}
+
+\paragraph{The graph.} At scale $d$ the box with index $(i,j)\in\Z^2$ is $[i/d,(i+1)/d]\times[j/d,(j+1)/d]$, and the
+index of a point $(x,y)$ is $(\lfloor dx\rfloor,\lfloor dy\rfloor)$. Start at $d=8$ with the indices in $[-2d,2d)^2$,
+and discard a box when it misses one of the four half-planes of $S$. Since $F(x,y)=(u,x)$, the index of $F(z)$ is
+$(\lfloor du\rfloor,i)$ when $z$ has index $(i,j)$; so join $(i,j)$ to every remaining $(k,i)$ with
+$\lfloor du_-\rfloor\le k\le\lfloor du_+\rfloor$, where $[u_-,u_+]$ is the range of $u$ on the box. Then repeatedly
+delete the boxes with no incoming or no outgoing edge. The indices of the points of an orbit in $\Lambda$ are never
+deleted, because each has a predecessor and a successor index along the same orbit. Pass to scale $2d$ through the four
+children of each remaining box (the index at scale $2d$ is a child of the index at scale $d$, also on dyadic lines) and
+repeat, up to $d=512$. Let $G$ be the graph on the $34\,970$ remaining boxes whose edges are the paths of length two,
+$323\,387$ edges in all. The indices of $z,F^2(z),F^4(z),\dots$ form a walk in $G$ for every $z\in\Lambda$.
+
+\paragraph{The weights.} Let $\rho=1001/1000$. For each box $B$ of $G$ an integer $w(B)$ with $L(z)\le\rho^{w(B)}$ for
+all $z\in B$ is obtained from \eqref{eq:trace}: the entries of $P(z)$ and of $H(z)$ are enclosed in intervals with
+endpoints in $2^{-48}\Z$, every operation rounded outward, with $F^2(z)$ in $H(z)$ ranging over the image of the box.
+If $P$ has entries $p,q,r$ and $H$ has entries $s,t,e$ (upper left, off-diagonal, lower right), the trace is
+$(rs-2qt+pe)/(pr-q^2)$, and the denominator, which is $\det P\ge1$, is replaced by $\max(1,\cdot)$ before division.
+The weight is the least index $k\in[-12000,12000]$ with $t_k\cdot2^{-48}$ at least the upper end of the trace
+interval, where $t_0=2^{48}$, $t_{k+1}=\lfloor\rho t_k\rfloor$ and $t_{-k-1}=\lfloor t_{-k}/\rho\rfloor$; by induction
+$t_k2^{-48}\le\rho^k$.
+
+\paragraph{The certificate.} Let $T=2640$. Starting from $f=0$ and iterating
+$f(B)\leftarrow\max\bigl(0,\,w(B)-T+\max_{B\to C}f(C)\bigr)$ on all vertices at once stabilizes after $12$ passes, at
+a nonnegative integer function $f$ with maximum $2461$ that satisfies
+\begin{equation}\label{eq:potential}
+  w(B)+f(C)-f(B)\le T\qquad\text{for every edge }B\to C\text{ of }G.
+\end{equation}
+Summing \eqref{eq:potential} along the walk of $z\in\Lambda$ gives $\sum_{i<m}w(B_i)\le mT+f(B_0)\le mT+2461$, so by
+\eqref{eq:chain} the hypothesis of Lemma~\ref{lem:ruelle} holds with $\gamma=T\log\rho/4=660\log(1001/1000)$, and
+\[
+  h_{\mathrm{top}}(F|_\Lambda)\le660\log(1001/1000)<\frac{660}{1000}.
+\]
+This proves Theorem~\ref{thm:main}. The computation is \texttt{certify.py}.
+
+\section{A second certificate}\label{sec:matrix}
+
+The second certificate uses the same metric with a different bound on $L(z)$ and a different graph. If a symmetric
+interval matrix has off-diagonal interval with midpoint $c$ and radius $\delta$, then replacing the off-diagonal entry by
+$c$ and moving both diagonal entries down by $\delta$ (respectively up by $\delta$) gives a lower (respectively upper)
+bound in the positive semidefinite order, since $2|\xi_1\xi_2|\le\xi_1^2+\xi_2^2$. In this way, with intervals in
+$2^{-40}\Z$ and $H$ formed as the Gram matrix of $M$ and $S(F^2(z))M$, each box gets matrices $P_-\preceq P(z)$ and
+$H(z)\preceq H_+$, with $P_-$ positive definite. With $\sigma=513/512$ and a power table as above, the weight $w'(B)$ is
+an index for which $(t_{w'(B)}2^{-40})P_--H_+$ has positive leading entry and nonnegative determinant; then
+$L(z)\le\sigma^{w'(B)}$ on the box.
+
+The graph starts at scale $1$, joins boxes whose range of $u$ meets the target row in a closed interval, deletes boxes as
+before, and at scale $1024$ joins each box directly to the boxes that can contain $F^2(z)$, using the range of $v$ over
+each sub-interval of $u$. It has $82\,353$ vertices and $611\,890$ edges. For a walk $B_0\to B_1\to\dots\to B_{141}$ with $141$ edges, call
+$\sum_{t=0}^{140}(w'(B_t)-1351)$ its cost. A dynamic program over walk lengths shows that every such walk has cost at
+most $-2$.
+Cutting a walk of length $m$ into blocks of length $141$ and a remainder gives
+$\sum_{i<m}w'(B_i)\le1351m+O(1)$, and with \eqref{eq:chain}
+\[
+  h_{\mathrm{top}}(F|_\Lambda)\le\frac{1351}4\log\frac{513}{512}<\frac{1351}{2048}<0.66.
+\]
+The computation is \texttt{independent.py}.
+
+\begin{remark}\label{rem:floor}
+Both certificates are near the limit of the method. The fixed point $q_+$ lies in $\Lambda$, its box has a self-loop in
+both graphs, and $\|DF^{2m}(q_+)\|$ grows like $e^{2m\lambda}$ with
+$\lambda=\log\bigl(x_++\sqrt{x_+^2+b}\bigr)\approx0.6542706$ \cite[(7.11)]{AR}. So no bound from \eqref{eq:chain}
+can be below $0.65427$, and the thresholds cannot go below $4\lambda/\log\rho\approx2618.4$ and $4\lambda/\log\sigma
+\approx1341.3$. Run with $T=2618$, the first certificate does not stabilize, and with threshold $1341$ the second finds
+walks of positive cost; with $T=2640$ and $1351$ both succeed.
+\end{remark}
+
+\section{Reproducibility}
+
+All arithmetic in the certificates is integer or rational. Besides the two programs above, the computations were
+replayed by a separate program, \texttt{audit\_certificates.py}, written from the description of the certificates, which
+reproduces the vertex and edge counts, the potential with maximum $2461$, the edge maximum $2640$, and the maximal walk
+cost $-2$ at length $141$. The four programs, their outputs and the failing runs of Remark~\ref{rem:floor} are distributed with the source files. The certificates are the runs
+\begin{verbatim}
+python certify.py --resolution 9 --sub-power 0 --target 2640 --passes 200
+python independent.py --resolution 10 --bound 1351 --steps 250
+\end{verbatim}
+and each runs in under fifteen seconds and under $100$ MB of memory.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Is $h_{\mathrm{top}}(F)=h_{\mathrm{top}}(F|_\Lambda)$, which would answer Question~29 of \cite{XdH} for the
+classical parameters? By Lemma~\ref{lem:box} the entropy of $F$ is carried by $[-2,2]^2$, and an ergodic measure that
+gives $S$ positive mass is carried by $\Lambda$, because $F(S)\subseteq S$. What remains are invariant measures on the
+bounded orbits that never enter $S$, such as the fixed point $q_-$. Derivative bounds do not help there: the
+largest exponent at $q_-$ is $\log\bigl(|x_-|+\sqrt{x_-^2+b}\bigr)\approx1.18$, above $\log2$ \cite[(7.8)]{AR}, so the
+bound needs an argument about the dynamics outside $S$ rather than about derivatives.
+
+\item Can a rigorous upper bound close to $0.4649$ be proved? Any bound through Lemma~\ref{lem:ruelle} is at least
+the exponent $0.65427$ of $q_+$ (Remark~\ref{rem:floor}), because it bounds every Lyapunov exponent on $\Lambda$, not the
+entropy. A bound near the true value has to count orbits, for instance through finite representations of $F$ and an
+estimate of the kind Yomdin proposed, as discussed in \cite{Ga}.
+
+\item Is the largest uniform Lyapunov exponent on $\Lambda$ equal to the exponent $0.6542706$ of $q_+$, as the
+computations of \cite{AR} suggest? The certificates give $0.6597$. A box weight bounds $L$ by its maximum over the
+whole box, and on the box of $q_+$ this maximum exceeds $L(q_+)$ by an amount of the order of the box width; the
+self-loop at $q_+$ then forces the threshold above the value at $q_+$. Reaching that value requires boxes that shrink
+towards $q_+$ and a metric whose operator norm at $q_+$ equals the spectral radius of $DF^2(q_+)$.
+
+\item Does the method give an upper bound below $\log2$ for an open set of parameters $(a,b)$ near $(1.4,0.3)$? The
+metric of \cite{AR} is fitted to $(1.4,0.3)$, and every weight bound would have to hold uniformly over a parameter
+box. Every weight is an upper bound of a continuous function of $(z,a,b)$, so the certificate extends to a small
+enough parameter box provided the weights computed over it do not increase; how large a box this allows is not known,
+and the trapping region has to be checked over the whole box.
+
+\item Can the certificate be made into an algorithm in the sense of Question~29 of \cite{XdH}, taking $(a,b)$ and
+returning a bound that tends to the supremum of the Lyapunov exponents? The steps that need a choice here are the
+trapping region and the metric, which were taken from \cite{He} and \cite{AR}; the graph, the weights and the
+potential are already automatic.
+\end{enumerate}
+
+\section*{Code and data availability}\sloppy
+The programs \texttt{certify.py}, \texttt{independent.py}, \texttt{audit\_certificates.py} and \texttt{trap\_check.py}
+(Python, standard library only) and their outputs are distributed with the source files at
+\url{https://github.com/yspennstate/henon-entropy-upper-bound}. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits programme (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{AR}
+M.~Anikushin and A.~Romanov, Robust upper estimates for topological entropy via nonlinear constrained optimization over
+adapted metrics, arXiv:2503.11150v1 (2025).
+
+\bibitem{BLS}
+E.~Bedford, M.~Lyubich and J.~Smillie, Polynomial diffeomorphisms of $\mathbb{C}^2$. IV: The measure of maximal entropy
+and laminar currents, Invent. Math. 112 (1993), 77--125.
+
+\bibitem{FJO}
+G.~Froyland, O.~Junge and G.~Ochs, Rigorous computation of topological entropy with respect to a finite partition,
+Physica D 154 (2001), 68--84.
+
+\bibitem{Ga}
+Z.~Galias, On topological entropy of finite representations of the H\'enon map, Internat. J. Bifur. Chaos 29 (2019),
+no.~13, 1950175.
+
+\bibitem{He}
+M.~H\'enon, A two-dimensional mapping with a strange attractor, Comm. Math. Phys. 50 (1976), 69--77.
+
+\bibitem{KHG}
+C.~Kawan, S.~Hafstein and P.~Giesl, A subgradient algorithm for data-rate optimization in the remote state estimation
+problem, SIAM J. Appl. Dyn. Syst. 20 (2021), no.~4, 2142--2173.
+
+\bibitem{Le}
+G.~A.~Leonov, Lyapunov dimension formulas for H\'enon and Lorenz attractors, St. Petersburg Math. J. 13 (2002),
+no.~3, 453--464.
+
+\bibitem{LKHGY}
+M.~Louzeiro, C.~Kawan, S.~Hafstein, P.~Giesl and J.~Yuan, A projected subgradient method for the computation of
+adapted metrics for dynamical systems, SIAM J. Appl. Dyn. Syst. 21 (2022), no.~4, 2610--2641.
+
+\bibitem{Ne}
+S.~Newhouse, Entropy and volume, Ergodic Theory Dynam. Systems 8 (1988), 283--299.
+
+\bibitem{NBGM}
+S.~Newhouse, M.~Berz, J.~Grote and K.~Makino, On the estimation of topological entropy on surfaces, in: Geometric and
+Probabilistic Structures in Dynamics, Contemp. Math. 469, Amer. Math. Soc., 2008, 243--270.
+
+\bibitem{Ru}
+D.~Ruelle, An inequality for the entropy of differentiable maps, Bol. Soc. Brasil. Mat. 9 (1978), 83--87.
+
+\bibitem{Wa}
+P.~Walters, An Introduction to Ergodic Theory, Graduate Texts in Mathematics 79, Springer, 1982.
+
+\bibitem{XdH}
+J.~Xénelkis de Hénon, H\'enon maps: a list of open problems, Arnold Math. J. 10 (2024), no.~4, 585--620.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI systems working on open problems in mathematics; the problem,
+Question~29 of \cite{XdH}, was taken from the project's list of open problems. An OpenAI Codex session (model
+gpt-6.2-sol) produced Lemma~\ref{lem:ruelle}, the two certificates of Sections~\ref{sec:trace} and~\ref{sec:matrix}
+and the programs \texttt{certify.py} and \texttt{independent.py}. A second Codex session, without access to the first
+one's reasoning, audited the proof and wrote the replay \texttt{audit\_certificates.py}. Claude Opus 5.5 (Anthropic)
+checked the proof and reran all three programs. It also ran the failing controls of Remark~\ref{rem:floor}, wrote
+Lemmas~\ref{lem:box} and~\ref{lem:trap} and \texttt{trap\_check.py}, checked the cited statements of \cite{AR},
+\cite{Ga} and \cite{XdH} against the sources, and wrote the text and the open problems. No proof assistant was used. The adapted metric is the one of Anikushin and Romanov \cite{AR}, and the
+trapping quadrilateral is H\'enon's \cite{He}. The human author directed and authorized the final release of this
+paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly
+responsibility.
+
+\end{document}

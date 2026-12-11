@@ -1,0 +1,26 @@
+resolution=10 bound=1341 seed=none
+boundary checks passed
+fixed point brackets and polygon tests passed
+scale=    1 boxes=     13
+scale=    2 boxes=     34
+scale=    4 boxes=     88
+scale=    8 boxes=    206
+scale=   16 boxes=    501
+scale=   32 boxes=   1234
+scale=   64 boxes=   2936
+scale=  128 boxes=   6570
+scale=  256 boxes=  14854
+scale=  512 boxes=  35036
+scale= 1024 boxes=  82353
+two-step edges=611890
+weight range=-367..2288
+Traceback (most recent call last):
+  File "independent.py", line 341, in <module>
+    main()
+    ~~~~^^
+  File "independent.py", line 336, in main
+    length, excess = weighted_paths(graph, weights, args.bound, args.steps)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "independent.py", line 267, in weighted_paths
+    raise ArithmeticError(f"no finite path bound at {max_steps} steps, excess {maximal}")
+ArithmeticError: no finite path bound at 250 steps, excess 1735

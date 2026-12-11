@@ -1,0 +1,17 @@
+resolution=10 bound=1351 seed=none
+boundary checks passed
+fixed point brackets and polygon tests passed
+scale=    1 boxes=     13
+scale=    2 boxes=     34
+scale=    4 boxes=     88
+scale=    8 boxes=    206
+scale=   16 boxes=    501
+scale=   32 boxes=   1234
+scale=   64 boxes=   2936
+scale=  128 boxes=   6570
+scale=  256 boxes=  14854
+scale=  512 boxes=  35036
+scale= 1024 boxes=  82353
+two-step edges=611890
+weight range=-367..2288
+verified finite path bound: length=141 max_excess=-2

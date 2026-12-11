@@ -1,0 +1,20 @@
+boundary_checks=passed
+scale=1 retained=13 one_step_edges=34
+scale=2 retained=34 one_step_edges=99
+scale=4 retained=88 one_step_edges=258
+scale=8 retained=206 one_step_edges=614
+scale=16 retained=501 one_step_edges=1487
+scale=32 retained=1234 one_step_edges=3728
+scale=64 retained=2936 one_step_edges=8971
+scale=128 retained=6570 one_step_edges=20168
+scale=256 retained=14854 one_step_edges=45470
+scale=512 retained=35036 one_step_edges=106494
+scale=1024 retained=82353 one_step_edges=249765
+certificate=matrix vertices=82353 edges=611890
+fixed_point_box=(905, 905) self_loop=verified
+weight_min=-367 weight_max=2288
+path_length=141 max_cost=-2
+max_cost_at_threshold_1350=139
+real 9.05
+user 8.99
+sys 0.03
