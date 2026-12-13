@@ -6,6 +6,8 @@ Author: Yitzchak Shmalo, The Hebrew University of Jerusalem.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25089522
 
+Current version on Zenodo: https://doi.org/10.5281/zenodo.25157681
+
 For the Hénon map with the classical parameters a = 1.4, b = 0.3, let Lambda be the maximal invariant set of
 Hénon's trapping quadrilateral, the set that contains the Hénon attractor. The paper proves
 
