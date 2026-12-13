@@ -360,16 +360,22 @@ The author holds equity in Heights Labs and in Convex Nexus Capital and has a ma
 These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a broader research project on AI systems working on open problems in mathematics; the problem,
-Question~29 of \cite{XdH}, was taken from the project's list of open problems. An OpenAI Codex session (model
-gpt-6.2-sol) produced Lemma~\ref{lem:ruelle}, the two certificates of Sections~\ref{sec:trace} and~\ref{sec:matrix}
-and the programs \texttt{certify.py} and \texttt{independent.py}. A second Codex session, without access to the first
-one's reasoning, audited the proof and wrote the replay \texttt{audit\_certificates.py}. Claude Opus 5.5 (Anthropic)
-checked the proof and reran all three programs. It also ran the failing controls of Remark~\ref{rem:floor}, wrote
-Lemmas~\ref{lem:box} and~\ref{lem:trap} and \texttt{trap\_check.py}, checked the cited statements of \cite{AR},
-\cite{Ga} and \cite{XdH} against the sources, and wrote the text and the open problems. No proof assistant was used. The adapted metric is the one of Anikushin and Romanov \cite{AR}, and the
-trapping quadrilateral is H\'enon's \cite{He}. The human author directed and authorized the final release of this
-paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly
-responsibility.
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, and directed the work of the agents. The question is Question~29 of the
+problem list of Xénelkis de Hénon \cite{XdH}. The map and its trapping quadrilateral are due to H\'enon \cite{He}, the
+adapted metric is the one of Anikushin and Romanov \cite{AR}, and the earlier entropy estimates are those of Galias
+\cite{Ga} and the other authors cited in the introduction. Results known before this work are those cited;
+Theorem~\ref{thm:main} and its two certificates are new.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. An OpenAI Codex
+agent produced Lemma~\ref{lem:ruelle}, the two certificates of Sections~\ref{sec:trace} and~\ref{sec:matrix} and the
+programs \texttt{certify.py} and \texttt{independent.py}. A second Codex agent, without access to the first one's
+reasoning, audited the proof and wrote the replay \texttt{audit\_certificates.py}. A Claude Opus 5.5 agent checked the
+proof and reran all three programs, ran the failing controls of Remark~\ref{rem:floor}, wrote Lemmas~\ref{lem:box}
+and~\ref{lem:trap} and \texttt{trap\_check.py}, checked the cited statements of \cite{AR}, \cite{Ga} and \cite{XdH}
+against the sources, and wrote the text and the open problems. No proof assistant was used. The author directed and
+authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and
+assumes full scholarly responsibility.
 
 \end{document}
